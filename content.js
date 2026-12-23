@@ -61,5 +61,10 @@ const REPOS = {
 const MUSIC = {
   channel: "https://music.youtube.com/@aarickdas6443",
   handle: "@aarickdas6443",
-  playlists: [],
+  playlists: [
+    { title: "latinaaaa", url: "https://music.youtube.com/playlist?list=PLVSGjUpJB9vnIWBzKZRg097oewOwoNfU3" },
+    { title: "What I like", url: "https://music.youtube.com/playlist?list=PLVSGjUpJB9vmShO_zCCSBTIIG01Bw-rib" },
+    { title: "slutty music", url: "https://music.youtube.com/playlist?list=PLVSGjUpJB9vlUF4dpwMjmiUbiBnvvTLBy" },
+    { title: "BLACK", url: "https://music.youtube.com/playlist?list=PLVSGjUpJB9vmDhM3lJNgOSMhMvrjUZXGh" },
+  ],
 };
