@@ -4,7 +4,7 @@
 /* ============ CONFIG: edit this block to change the content ============ */
 const CONFIG = {
   alias: "Neo",
-  realName: "",                       // add your real name here, e.g. "Firstname Lastname"
+  realName: "Aarick",                 // shown as "Aarick · alias Neo" in the bio
   location: "Kolkata, India",
   github: "aarick2006-pixel",
   email: "aarick2006@gmail.com",
