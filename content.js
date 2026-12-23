@@ -56,15 +56,15 @@ const REPOS = {
 };
 /* ======================================================================= */
 
-/* YouTube Music slab. Add playlists as { title, url, note } (note is optional).
+/* YouTube Music slab. Add playlists as { title, url, count, note }. count is the number of songs (used to pick a random one); note is optional.
    Example: { title: "Late night coding", url: "https://music.youtube.com/playlist?list=PLxxxx", note: "lo-fi and synth" } */
 const MUSIC = {
   channel: "https://music.youtube.com/@aarickdas6443",
   handle: "@aarickdas6443",
   playlists: [
-    { title: "latinaaaa", url: "https://music.youtube.com/playlist?list=PLVSGjUpJB9vnIWBzKZRg097oewOwoNfU3" },
+    { title: "latinaaaa", url: "https://music.youtube.com/playlist?list=PLVSGjUpJB9vnIWBzKZRg097oewOwoNfU3", count: 52 },
     { title: "What I like", url: "https://music.youtube.com/playlist?list=PLVSGjUpJB9vmShO_zCCSBTIIG01Bw-rib" },
     { title: "slutty music", url: "https://music.youtube.com/playlist?list=PLVSGjUpJB9vlUF4dpwMjmiUbiBnvvTLBy" },
-    { title: "BLACK", url: "https://music.youtube.com/playlist?list=PLVSGjUpJB9vmDhM3lJNgOSMhMvrjUZXGh" },
+    { title: "BLACK", url: "https://music.youtube.com/playlist?list=PLVSGjUpJB9vmDhM3lJNgOSMhMvrjUZXGh", count: 44 },
   ],
 };

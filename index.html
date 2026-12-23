@@ -202,7 +202,7 @@ a { color: var(--green); }
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/MaskPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
-<script src="content.js?v=2"></script>
+<script src="content.js?v=3"></script>
 <script>
 "use strict";
 /* content (CONFIG, REPOS) is loaded from content.js */
@@ -272,13 +272,13 @@ const PANELS = {
   music() {
     const pls = MUSIC.playlists || [];
     const list = pls.length
-      ? `<div class="kicker">playlists</div><div class="pls">${pls.map((p) => `<div class="pl"><div><b>${esc(p.title)}</b>${p.note ? `<br><span class="dimtxt">${esc(p.note)}</span>` : ""}</div><a class="btn small" href="${esc(p.url)}" target="_blank" rel="noopener">Open</a></div>`).join("")}</div>
-         <div class="row-btns"><button class="btn" data-random-pl type="button">Surprise me</button></div><div id="plPick" style="margin-top:12px"></div>`
+      ? `<div class="kicker">playlists</div><div class="pls">${pls.map((p, i) => `<div class="pl"><div><b>${esc(p.title)}</b>${p.note ? `<br><span class="dimtxt">${esc(p.note)}</span>` : ""}</div><div class="row-btns" style="flex-wrap:nowrap"><button class="btn small" data-play="${i}" type="button">Play random</button><a class="btn small" href="${esc(p.url)}" target="_blank" rel="noopener">Open</a></div></div>`).join("")}</div>
+         <div class="row-btns"><button class="btn" data-random-pl type="button">Surprise me</button></div><div id="plPick" style="margin-top:12px" aria-live="polite"></div>`
       : `<p>My playlists will appear here soon. Until then the whole channel is one click away.</p>`;
     return `<div class="reveal">
       <div class="kicker">jukebox · youtube music</div>
       <h2>What I listen to</h2>
-      <p class="lede">${esc(MUSIC.handle)} on YouTube Music. Pick a playlist, then hit shuffle there to get a random song.</p>
+      <p class="lede">${esc(MUSIC.handle)} on YouTube Music. Press Play random on a playlist and a random song starts on YouTube Music.</p>
       ${list}
       <div class="row-btns" style="margin-top:14px"><a class="btn" href="${esc(MUSIC.channel)}" target="_blank" rel="noopener">Open my channel</a></div>
     </div>`;
@@ -778,6 +778,22 @@ addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") goal.az += 0.15;
 });
 
+/* Music: open a random song of a playlist on YouTube Music (it cannot be played inside this page) */
+function playUrl(p) {
+  let id = "";
+  try { id = new URL(p.url).searchParams.get("list") || ""; } catch (_) {}
+  const n = p.count ? 1 + Math.floor(Math.random() * p.count) : 0;
+  return "https://music.youtube.com/watch?list=" + encodeURIComponent(id) + (n ? "&index=" + n : "");
+}
+function playRandom(i) {
+  const p = MUSIC.playlists[i]; if (!p) return;
+  const url = playUrl(p), out = $("#plPick");
+  const w = window.open(url, "_blank", "noopener");
+  if (out) out.innerHTML = w
+    ? `Opening <b>${esc(p.title)}</b> on YouTube Music...`
+    : `Your browser blocked the new tab. <a href="${esc(url)}" target="_blank" rel="noopener">Play from ${esc(p.title)}</a>`;
+}
+
 /* Nav + panel */
 const panel = $("#panel"), panelBody = $("#panelBody");
 function openPanel(html) {
@@ -797,12 +813,10 @@ document.addEventListener("click", (e) => {
     if (id === "home") goHome(); else flyTo(id);
     return;
   }
+  const pr = e.target.closest("[data-play]");
+  if (pr) { playRandom(+pr.dataset.play); return; }
   const rp = e.target.closest("[data-random-pl]");
-  if (rp) {
-    const p = MUSIC.playlists[Math.random() * MUSIC.playlists.length | 0];
-    $("#plPick").innerHTML = `<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">Play: ${esc(p.title)}</a>`;
-    return;
-  }
+  if (rp) { playRandom(Math.random() * MUSIC.playlists.length | 0); return; }
   const cp = e.target.closest("[data-copy]");
   if (cp) {
     const txt = cp.dataset.copy;
